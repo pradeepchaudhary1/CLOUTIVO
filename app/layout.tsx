@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import AIChatbot from "@/components/ui/AIChatbot";
 import { SITE } from "@/lib/config";
+import { Analytics } from "@vercel/analytics/next";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="font-sans bg-[#000000] text-neutral-100 antialiased">
         {children}
         <AIChatbot />
+        <Analytics />
         <Script id="ms-clarity" strategy="afterInteractive">
           {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zd506vhhn5");`}
         </Script>

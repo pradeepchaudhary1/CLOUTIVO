@@ -45,11 +45,20 @@ export default function HeroClaimBar({ currency, topBidPrice, onInstantClaim }: 
       </div>
 
       <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
-        Claim #1 for{" "}
-        <span className="font-mono text-emerald-400 bg-emerald-950/40 px-3 py-0.5 rounded-xl border border-emerald-500/20 shadow-inner">
+        Discover Startups, SaaS Products & AI Tools
+      </h1>
+
+      <p className="mt-3 text-sm sm:text-base text-neutral-400 max-w-2xl mx-auto">
+        Explore ranked startups, discover innovative AI tools, compare SaaS products, and find exclusive deals on CLOUTIVO.
+      </p>
+
+      <p className="mt-3 text-sm font-semibold text-emerald-400">
+        Claim the #1 leaderboard position starting at{" "}
+        <span className="font-mono">
           {symbol}{displayAmount.toLocaleString()}
         </span>
-      </h1>
+      </p>
+
       <p className="mt-2.5 text-xs sm:text-sm text-neutral-400 max-w-lg mx-auto">
         Discover ranked startups, AI tools, and verified SaaS deals. List your product with instant UPI & card checkout and live click tracking.
       </p>

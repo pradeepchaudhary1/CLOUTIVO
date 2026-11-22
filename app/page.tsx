@@ -7,7 +7,29 @@ import type { DealItem } from "@/lib/mock-data";
 export const revalidate = 30;
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+  title: {
+    absolute: "Discover Startups, SaaS & AI Tools | CLOUTIVO",
+  },
+  description:
+    "Explore startups, compare SaaS products, discover AI tools, and find deals on CLOUTIVO. Browse ranked product listings and claim a leaderboard spot.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Discover Startups, SaaS & AI Tools | CLOUTIVO",
+    description:
+      "Explore startups, compare SaaS products, discover AI tools, and find deals on CLOUTIVO.",
+    url: "/",
+    siteName: "CLOUTIVO",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Discover Startups, SaaS & AI Tools | CLOUTIVO",
+    description:
+      "Explore startups, compare SaaS products, discover AI tools, and find deals on CLOUTIVO.",
+  },
 };
 
 export default async function Home() {

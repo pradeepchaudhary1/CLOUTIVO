@@ -23,13 +23,50 @@ const summary = (l: NonNullable<Awaited<ReturnType<typeof getListing>>>) =>
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const slug = decodeURIComponent((await params).slug);
   const l = await getListing(slug);
-  if (!l) return { title: "Listing not found", robots: { index: false } };
+
+  if (!l) {
+    return {
+      title: "Listing not found",
+      robots: { index: false },
+    };
+  }
+
+  const title = `${l.title}: ranked #${l.rank} on ${SITE.name}`;
+  const description = summary(l).slice(0, 300);
+  const path = `/product/${encodeURIComponent(l.slug)}`;
+  const image = `${path}/opengraph-image`;
+
   return {
-    title: `${l.title}: ranked #${l.rank} on ${SITE.name}`,
-    description: summary(l).slice(0, 300),
-    alternates: { canonical: `/product/${encodeURIComponent(l.slug)}` },
+    title,
+    description,
+    alternates: {
+      canonical: path,
+    },
+    openGraph: {
+      title,
+      description,
+      url: path,
+      siteName: SITE.name,
+      locale: SITE.locale,
+      type: "website",
+      images: [
+        {
+          url: image,
+          width: 1200,
+          height: 630,
+          alt: `${l.title} ranking on ${SITE.name}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
   };
 }
+
 
 export default async function Product({ params }: P) {
   const slug = decodeURIComponent((await params).slug);
