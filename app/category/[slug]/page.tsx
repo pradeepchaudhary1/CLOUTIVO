@@ -21,11 +21,26 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params;
   const c = categoryBySlug(slug);
   if (!c) return {};
+  
   return {
     title: `Top ${c.name} ranked by dollars paid`,
     description: `${c.blurb} See who ranks #1 in ${c.name} and what it costs to take the spot.`,
     alternates: { canonical: `/category/${c.slug}` },
+    openGraph: {
+      title: `Top ${c.name} ranked by dollars paid`,
+      description: `${c.blurb} See who ranks #1 in ${c.name} and what it costs to take the spot.`,
+      url: `/category/${c.slug}`,
+      siteName: "CLOUTIVO",
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `Top ${c.name} ranked by dollars paid`,
+      description: `${c.blurb} See who ranks #1 in ${c.name} and what it costs to take the spot.`,
+    },
   };
+
 }
 
 export default async function CategoryPage({ params }: P) {

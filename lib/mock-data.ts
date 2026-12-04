@@ -50,12 +50,3 @@ export const INITIAL_DEALS: DealItem[] = [
   },
 ];
 
-export const CATEGORIES = [
-  "All",
-  "AI Agents & Tech",
-  "SaaS & Web Apps",
-  "Developer Tools",
-  "Marketing & SEO",
-  "Agencies & Services",
-  "Productivity & Tools",
-];

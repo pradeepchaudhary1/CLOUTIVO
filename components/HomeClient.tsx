@@ -8,7 +8,9 @@ import DealCard from "@/components/deals/DealCard";
 import LiveActivitySidebar from "@/components/deals/LiveActivitySidebar";
 import ClaimModal from "@/components/deals/ClaimModal";
 import Footer from "@/components/layout/Footer";
-import { CATEGORIES, DealItem } from "@/lib/mock-data";
+import { FAQS } from "@/lib/faq";
+import { DealItem } from "@/lib/mock-data";
+import { CATEGORIES } from "@/lib/categories";
 
 interface HomeClientProps {
   initialDeals: DealItem[];
@@ -71,10 +73,22 @@ export default function HomeClient({ initialDeals, initialStats, initialTopBidUs
   }, [activeBoard]);
 
   const filteredDeals = deals.filter((d) => {
-    if (selectedCategory !== "All" && !d.category.toLowerCase().includes(selectedCategory.toLowerCase())) return false;
-    if (activeBoard === "deals") return Boolean(d.discount);
-    return true;
-  });
+  if (selectedCategory !== "All") {
+    const categoryValue = d.category.toLowerCase();
+
+    const dealCategory =
+      CATEGORIES.find(
+        (cat) =>
+          cat.slug === categoryValue ||
+          cat.name.toLowerCase() === categoryValue
+      )?.slug ?? categoryValue;
+
+    if (dealCategory !== selectedCategory) return false;
+  }
+
+  if (activeBoard === "deals") return Boolean(d.discount);
+  return true;
+});
 
   const handleClaim = (deal?: DealItem) => {
     setTargetDeal(deal || null);
@@ -118,15 +132,28 @@ export default function HomeClient({ initialDeals, initialStats, initialTopBidUs
         {activeBoard === "deals" && <CountdownTimer />}
 
         <div className="mt-6 flex items-center gap-2 overflow-x-auto py-2 border-b border-neutral-900 no-scrollbar">
+          <button
+            onClick={() => setSelectedCategory("All")}
+            className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+              selectedCategory === "All"
+                ? "bg-neutral-800 text-white font-semibold"
+                : "bg-neutral-950 text-neutral-400 hover:text-neutral-200 border border-neutral-800/80"
+            }`}
+          >
+            All
+          </button>
+
           {CATEGORIES.map((cat) => (
             <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
+              key={cat.slug}
+              onClick={() => setSelectedCategory(cat.slug)}
               className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
-                selectedCategory === cat ? "bg-neutral-800 text-white font-semibold" : "bg-neutral-950 text-neutral-400 hover:text-neutral-200 border border-neutral-800/80"
+                selectedCategory === cat.slug
+                  ? "bg-neutral-800 text-white font-semibold"
+                  : "bg-neutral-950 text-neutral-400 hover:text-neutral-200 border border-neutral-800/80"
               }`}
             >
-              {cat}
+              {cat.name}
             </button>
           ))}
         </div>
@@ -162,6 +189,52 @@ export default function HomeClient({ initialDeals, initialStats, initialTopBidUs
             <div className="rounded-xl border border-neutral-900 bg-neutral-950/60 p-4">
               <div className="font-mono text-2xl font-black text-white">{liveStats.listings}</div>
               <div className="text-[11px] text-neutral-500 mt-1">Listed Products</div>
+            </div>
+          </div>
+        </section>
+                <section className="mt-16 border-t border-neutral-900 pt-10 pb-8">
+          <div className="mx-auto max-w-3xl">
+            <div className="text-center mb-8">
+              <p className="text-xs uppercase tracking-widest text-emerald-400 font-bold">
+                Common Questions
+              </p>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-black text-white">
+                Frequently Asked Questions
+              </h2>
+              <p className="mt-2 text-sm text-neutral-400">
+                Everything you need to know about CLOUTIVO rankings, pricing and deals.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              {FAQS.map((faq, idx) => (
+                <details
+                  key={faq.q}
+                  open={idx === 0}
+                  className="group rounded-xl border border-neutral-800 bg-[#0a0a0a] p-4"
+                >
+                  <summary className="cursor-pointer list-none font-semibold text-sm text-neutral-100">
+                    <span className="flex items-center justify-between gap-4">
+                      {faq.q}
+                      <span className="text-emerald-400 group-open:rotate-180 transition-transform">
+                        ↓
+                      </span>
+                    </span>
+                  </summary>
+                  <p className="mt-3 border-t border-neutral-900 pt-3 text-sm leading-relaxed text-neutral-400">
+                    {faq.a}
+                  </p>
+                </details>
+              ))}
+            </div>
+
+            <div className="mt-6 text-center">
+              <a
+                href="/faq"
+                className="text-sm font-semibold text-emerald-400 hover:text-emerald-300"
+              >
+                View all FAQ details →
+              </a>
             </div>
           </div>
         </section>

@@ -24,10 +24,10 @@ export default function AboutPage() {
       <main className="mx-auto max-w-4xl px-4 py-10">
         <div className="text-center max-w-2xl mx-auto border-b border-neutral-900 pb-10">
           <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight">
-            Rank is what you pay. Nothing else.
+            About CLOUTIVO – Transparent Startup &amp; SaaS Leaderboard
           </h1>
           <p className="mt-4 text-base text-neutral-400 leading-relaxed">
-            CLOUTIVO is a transparent pay-to-rank public leaderboard and deals board for startups, SaaS, apps, and services — with UPI and card checkout.
+            Rank is what you pay. Nothing else. CLOUTIVO is a transparent pay-to-rank public leaderboard and deals board for startups, SaaS products, AI tools, apps, and services — with UPI and card checkout.
           </p>
         </div>
 

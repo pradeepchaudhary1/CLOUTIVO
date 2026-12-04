@@ -1,55 +1,60 @@
-import type { Metadata } from "next";
 
-const title = "FAQ - How CLOUTIVO Ranking, Pricing & Payments Work";
-const description = "Answers to common questions about CLOUTIVO pricing rules, #1 spot increments, instant Razorpay UPI checkout, and listing updates.";
+import type { Metadata } from "next";
+import { FAQS } from "@/lib/faq";
+
+const title = "FAQ – Rankings, Pricing, Payments & Deals";
+
+const description =
+  "Get answers about CLOUTIVO startup rankings, listing pricing, UPI payments, product visibility, clicks, deals and coupon codes.";
 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/faq" },
-  openGraph: { title, description, url: "/faq" },
+  alternates: {
+    canonical: "/faq",
+  },
+  openGraph: {
+    title,
+    description,
+    url: "/faq",
+    siteName: "CLOUTIVO",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "CLOUTIVO frequently asked questions",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/opengraph-image"],
+  },
 };
 
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What is CLOUTIVO?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "CLOUTIVO is a public pay-to-rank leaderboard for software, startups, agencies, and creator profiles where rank is determined transparently by verified spend.",
-      },
+  mainEntity: FAQS.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: a,
     },
-    {
-      "@type": "Question",
-      name: "How does ranking and taking #1 work?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "New listings start at $10. Taking first place (#1) requires paying at least $5 more than the current #1 listing, while passing any other rank requires $1 above that listing.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can I raise my rank later without paying from scratch?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. Submit the same website URL or handle and you only pay the difference between your current total and the new target rank.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How do links and product pages work on CLOUTIVO?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Every listing gets a dedicated indexable product page at cloutivo.in/product/[slug] along with tracked outbound visits via /go/[slug].",
-      },
-    },
-  ],
+  })),
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default function Layout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <>
       <script

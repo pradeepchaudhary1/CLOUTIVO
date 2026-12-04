@@ -4,44 +4,10 @@ import { useState } from "react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { ChevronDown, ChevronUp, HelpCircle } from "lucide-react";
+import { FAQS } from "@/lib/faq";
 
 export default function FAQPage() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
-
-  const faqs = [
-    {
-      q: "What is CLOUTIVO?",
-      a: "CLOUTIVO is a public pay-to-rank leaderboard for software, startups, agencies, and creator profiles. There are no algorithms, review queues, or ad bidding auctions. Rank is strictly determined by verified spend.",
-    },
-    {
-      q: "How does ranking and taking #1 work?",
-      a: "New listings start at $10. Taking first place (#1) requires paying at least $5 more than whoever currently tops the board. Taking any other rank requires just $1 above that rank's amount.",
-    },
-    {
-      q: "Can I raise my rank later without paying from scratch?",
-      a: "Yes! If another founder outranks you, simply submit the exact same website URL or @handle. You only pay the difference amount between your current total and the new target rank.",
-    },
-    {
-      q: "How do links and product pages work on CLOUTIVO?",
-      a: "Every listing receives a dedicated, indexable product page on cloutivo.in/product/[slug] with your brand details, promo code, and tracked outbound clicks.",
-    },
-    {
-      q: "What payment methods are supported?",
-      a: "We support instant 1-click UPI (Google Pay, PhonePe, Paytm, BHIM, QR code) for Indian founders, as well as all major domestic and international Credit and Debit cards.",
-    },
-    {
-      q: "Are payments refundable?",
-      a: "No. All transactions are final and non-refundable because ranking placement and link indexing commence immediately upon verified checkout.",
-    },
-    {
-      q: "What cannot be listed on CLOUTIVO?",
-      a: "We strictly prohibit adult/NSFW content, Telegram/WhatsApp group chat invite links, deceptive affiliate redirect cloakers, malware, and unlicensed gambling.",
-    },
-    {
-      q: "How do Categories work?",
-      a: "Every listing is assigned to a category (e.g. AI Agents, SaaS, Dev Tools, Marketing, Agencies). Your listing competes simultaneously on the main All-time board and inside your specific Category directory.",
-    },
-  ];
 
   return (
     <div className="min-h-screen bg-[#000000] text-neutral-100 selection:bg-neutral-800">
@@ -60,7 +26,7 @@ export default function FAQPage() {
         </div>
 
         <div className="mt-8 space-y-3">
-          {faqs.map((faq, idx) => {
+          {FAQS.map((faq, idx) => {
             const isOpen = openIdx === idx;
             return (
               <div
@@ -78,7 +44,7 @@ export default function FAQPage() {
                     <ChevronDown className="w-4 h-4 text-neutral-500 shrink-0" />
                   )}
                 </button>
-                {true && (
+                {isOpen && (
                   <div className="px-5 pb-5 text-xs sm:text-sm text-neutral-400 leading-relaxed border-t border-neutral-900 pt-3">
                     {faq.a}
                   </div>

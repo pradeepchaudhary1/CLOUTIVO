@@ -58,7 +58,7 @@ export default function Footer() {
           >
             <img
               src="https://submitaitools.org/static_submitaitools/images/submitaitools.png"
-              alt="cloutivo.in"
+              alt="CLOUTIVO listing badge on SubmitAITools"
               style={{ borderRadius: "10px", width: "200px", height: "60px" }}
             />
           </a>

@@ -2,21 +2,8 @@
 
 import { useState } from "react";
 import { ArrowRight, Flame, Layers } from "lucide-react";
+import { CATEGORIES } from "@/lib/categories";
 
-const ALL_CATEGORIES_AND_SERVICES = [
-  "SaaS & Web Apps",
-  "AI Agents & Tech",
-  "Developer Tools",
-  "Marketing & SEO",
-  "Agencies & Services",
-  "E-Commerce & Retail",
-  "Design & Creative",
-  "Productivity & Tools",
-  "Finance & Crypto",
-  "Health & Lifestyle",
-  "Directories & Portals",
-  "Other Services",
-];
 
 interface HeroClaimBarProps {
   currency: "USD" | "INR";
@@ -60,7 +47,7 @@ export default function HeroClaimBar({ currency, topBidPrice, onInstantClaim }: 
       </p>
 
       <p className="mt-2.5 text-xs sm:text-sm text-neutral-400 max-w-lg mx-auto">
-        Discover ranked startups, AI tools, and verified SaaS deals. List your product with instant UPI & card checkout and live click tracking.
+        List your product, claim a leaderboard position, and track clicks with transparent pricing and secure checkout.
       </p>
 
       {/* Action Bar */}
@@ -86,9 +73,9 @@ export default function HeroClaimBar({ currency, topBidPrice, onInstantClaim }: 
               className="w-full appearance-none rounded-xl border border-neutral-800 bg-neutral-900 px-3.5 py-2.5 text-xs font-medium text-neutral-200 focus:border-neutral-600 focus:outline-none cursor-pointer pr-8"
             >
               <option value="" disabled>Select Category / Service ▾</option>
-              {ALL_CATEGORIES_AND_SERVICES.map((cat) => (
-                <option key={cat} value={cat}>
-                  {cat}
+              {CATEGORIES.map((cat) => (
+                <option key={cat.slug} value={cat.name}>
+                  {cat.name}
                 </option>
               ))}
             </select>

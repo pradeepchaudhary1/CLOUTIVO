@@ -31,8 +31,9 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
     };
   }
 
-  const title = `${l.title}: ranked #${l.rank} on ${SITE.name}`;
-  const description = summary(l).slice(0, 300);
+  const title = `${l.title} | ${categoryName(l.category)}`.slice(0, 48);
+  const description =
+    `${l.title} is listed on ${SITE.name}. Explore its ${categoryName(l.category)} profile, ranking, and product details.`.slice(0, 160);
   const path = `/product/${encodeURIComponent(l.slug)}`;
   const image = `${path}/opengraph-image`;
 

@@ -56,7 +56,7 @@ export default function Board({ rows, label, emptyHint }: { rows: BoardRow[]; la
           <div className="row-money">
             <span className="amount">{usd(r.amountCents)}<span className="inr">{inr(toPaise(r.amountCents))}</span></span>
             <div className="row-actions">
-              <a className="btn btn-ghost btn-sm" href={`/go/${encodeURIComponent(r.slug)}`} target="_blank" rel="sponsored nofollow noopener noreferrer">
+              <a className="btn btn-ghost btn-sm" href={`/go/${encodeURIComponent(r.slug)}`} target="_blank" rel="sponsored noopener noreferrer">
                 Visit<span className="sr-only"> {r.title} (sponsored, opens in a new tab)</span>
               </a>
               <Link className="btn btn-accent btn-sm" href={`/#bid-${r.beatCents}`}>

@@ -45,16 +45,27 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
       name: "CLOUTIVO",
       url: SITE.url,
-      description: "Public pay-to-rank product discovery leaderboard and startup deals board.",
+      description:
+        "Public pay-to-rank product discovery leaderboard and startup deals board.",
+      publisher: {
+        "@id": `${SITE.url}/#organization`,
+      },
     },
     {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": `${SITE.url}/#organization`,
       name: "CLOUTIVO",
       url: SITE.url,
-      logo: `${SITE.url}/icon.png`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE.url}/logo.png`,
+        width: 699,
+        height: 806,
+      },
       parentOrganization: {
         "@type": "Organization",
         name: "Nexus AI Agency",

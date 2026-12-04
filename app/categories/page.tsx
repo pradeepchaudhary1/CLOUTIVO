@@ -37,7 +37,9 @@ export default function CategoriesPage() {
             <Grid className="w-3.5 h-3.5 text-emerald-400" />
             <span>Niche Marketplaces</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-white">Categories &amp; Services</h1>
+          <h1 className="text-3xl sm:text-4xl font-black text-white">
+            Explore Startup, SaaS &amp; AI Tool Categories
+          </h1>
           <p className="mt-2 text-sm text-neutral-400">
             Every category has its own independent ranking. Being #1 in a category costs only $5 more than the top listing in that category.
           </p>
