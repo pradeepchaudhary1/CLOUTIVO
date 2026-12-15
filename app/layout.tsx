@@ -14,7 +14,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: {
-    default: "CLOUTIVO — Startup Directory, AI Tools & SaaS Deals Leaderboard",
+    default: "CLOUTIVO — Startup Leaderboard & SaaS Deals",
     template: "%s · CLOUTIVO",
   },
   description:
