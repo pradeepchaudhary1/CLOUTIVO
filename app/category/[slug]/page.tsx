@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
       siteName: "CLOUTIVO",
       locale: "en_US",
       type: "website",
+      images: ["/opengraph-image"],
     },
     twitter: {
       card: "summary_large_image",
