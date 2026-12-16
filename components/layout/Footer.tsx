@@ -50,6 +50,20 @@ export default function Footer() {
             </p>
           </div>
 
+                    <a
+            href="https://fazier.com/launches/cloutivo.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block opacity-90 hover:opacity-100 transition"
+          >
+            <img
+              src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light"
+              width={120}
+              alt="Fazier badge"
+              style={{ width: "120px", height: "auto" }}
+            />
+          </a>
+
           <div className="text-[11px] text-neutral-400">
             © 2026 CLOUTIVO · Built by{" "}
             <a href="https://nexusaiagency.in" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:underline font-semibold">
