@@ -35,7 +35,7 @@ export default function DealCard({ deal, currency, onClaim }: DealCardProps) {
           <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-neutral-900 border border-neutral-800 overflow-hidden shadow-inner">
             <img
               src={faviconUrl}
-              alt=""
+              alt={`${deal.title} logo`}
               className="h-6 w-6 object-contain"
               onError={(e) => {
                 // Fallback letter if icon fails
