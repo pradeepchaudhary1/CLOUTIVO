@@ -93,7 +93,7 @@ export default async function Product({ params }: P) {
           {l.tagline && <p className="lede">{l.tagline}</p>}
           <p className="answer">{summary(l)}</p>
           <p className="actions">
-            <a className="btn btn-ink" href={`/go/${encodeURIComponent(l.slug)}`} target="_blank" rel="sponsored nofollow noopener noreferrer">
+            <a className="btn btn-ink" href={`/go/${encodeURIComponent(l.slug)}`} target="_blank" rel="sponsored noopener noreferrer">
               Visit {l.host}<span className="sr-only"> (sponsored, opens in a new tab)</span>
             </a>
             <Link className="btn btn-accent" href={`/#bid-${beat}`}>Outrank for {usd(beat)}</Link>

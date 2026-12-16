@@ -249,6 +249,32 @@ export default function HomeClient({ initialDeals, initialStats, initialTopBidUs
         initialAmount={prefilledData.amount}
         currency={currency}
       />
+            <section className="mx-auto max-w-5xl px-4 sm:px-6 pb-12 pt-4 space-y-4 text-sm leading-relaxed text-neutral-400">
+        <h2 className="text-lg font-bold text-white">How the CLOUTIVO startup leaderboard works</h2>
+        <p>
+          CLOUTIVO is a public pay-to-rank leaderboard for startups, SaaS apps, AI tools, agencies, and creators. Rank is
+          decided by verified spend: new listings start at $10, taking #1 requires paying at least $5 more than the
+          current #1, and every other rank requires $1 above the listing you want to pass. You can raise your rank
+          later and only pay the difference.
+        </p>
+        <p>
+          Founders and makers can include verified promo codes, product taglines, and category tags across AI agents,
+          SaaS web apps, developer tools, marketing platforms, design studios, and e-commerce stores. Payments settle
+          instantly via Razorpay UPI, cards, or Stripe, and your listing goes live on the board within seconds.
+        </p>
+        <p>
+          Visitors can filter startups by category, inspect individual product profiles, copy active founder discounts,
+          and explore both the live 24-hour UTC leaderboard and historical daily snapshots. Every click is tracked in
+          real time so teams can measure referral traffic directly from their CLOUTIVO listing.
+        </p>
+        <p>
+          Every listing gets its own profile page and a tracked outbound link marked as sponsored, so you are buying
+          transparent visibility and referral traffic. Read the{" "}
+          <a href="/rules" className="text-emerald-400 hover:underline">ranking rules</a>, check the{" "}
+          <a href="/faq" className="text-emerald-400 hover:underline">FAQ</a>, or explore live{" "}
+          <a href="/stats" className="text-emerald-400 hover:underline">leaderboard stats</a>.
+        </p>
+      </section>
       <Footer />
     </div>
   );

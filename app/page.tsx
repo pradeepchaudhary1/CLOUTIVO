@@ -8,27 +8,28 @@ export const revalidate = 30;
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Startup Directory, SaaS & AI Tools Leaderboard | CLOUTIVO",
+    absolute: "CLOUTIVO — Startup Leaderboard & SaaS Deals",
   },
   description:
-    "Discover startups, compare SaaS products and AI tools, explore public rankings, track product visibility, and find exclusive deals on CLOUTIVO.",
+    "Discover ranked startups, AI tools, and verified SaaS deals on CLOUTIVO. Claim leaderboard spots with transparent spend via UPI and cards.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Startup Directory, SaaS & AI Tools Leaderboard | CLOUTIVO",
+    title: "CLOUTIVO — Startup Leaderboard & SaaS Deals",
     description:
-      "Discover startups, compare SaaS products and AI tools, explore public rankings, track product visibility, and find exclusive deals on CLOUTIVO.",
+      "Discover ranked startups, AI tools, and verified SaaS deals on CLOUTIVO. Claim leaderboard spots with transparent spend via UPI and cards.",
     url: "/",
     siteName: "CLOUTIVO",
     locale: "en_US",
     type: "website",
+    images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Startup Directory, SaaS & AI Tools Leaderboard | CLOUTIVO",
+    title: "CLOUTIVO — Startup Leaderboard & SaaS Deals",
     description:
-      "Discover startups, compare SaaS products and AI tools, explore public rankings, track product visibility, and find exclusive deals on CLOUTIVO.",
+      "Discover ranked startups, AI tools, and verified SaaS deals on CLOUTIVO. Claim leaderboard spots with transparent spend via UPI and cards.",
   },
 };
 
