@@ -138,6 +138,7 @@ export default function ClaimModal({
         name: data.name,
         description: data.description,
         order_id: data.rzpOrderId,
+        ...(data.offerId ? { offer_id: data.offerId } : {}),
         theme: { color: "#10b981" },
         handler: async (resp: { razorpay_payment_id: string; razorpay_order_id: string; razorpay_signature: string }) => {
           const vRes = await fetch("/api/checkout/upi/verify", {

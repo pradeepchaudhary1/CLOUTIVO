@@ -142,6 +142,7 @@ export default function ClaimPanel({ topCents, methods, defaultCategory = "other
       const rzp = new Razorpay({
         key: j.keyId,
         order_id: j.rzpOrderId,
+        ...(j.offerId ? { offer_id: j.offerId } : {}),
         amount: j.amount,
         currency: j.currency,
         name: j.name,

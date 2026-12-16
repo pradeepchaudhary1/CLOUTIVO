@@ -21,18 +21,21 @@ export async function POST(req: Request) {
     const p = prep.p;
     const { orderId, providerAmount } = await createPendingOrder(p, "razorpay");
 
+    const offerId = process.env.RAZORPAY_OFFER_ID ?? "offer_UCpUq0KRJIP0Na";
     const rzp = new Razorpay({ key_id: keyId, key_secret: keySecret });
     const order = await rzp.orders.create({
       amount: providerAmount, // paise, calculated on the server
       currency: "INR",
       receipt: orderId,
       notes: { order_id: orderId, slug: p.slug },
+      ...(offerId ? { offers: [offerId] } : {}),
     });
     await setOrderRef(orderId, order.id);
     return NextResponse.json({
       ok: true,
       orderId,
       rzpOrderId: order.id,
+      ...(offerId ? { offerId } : {}),
       amount: providerAmount,
       currency: "INR",
       keyId, // publishable by design
