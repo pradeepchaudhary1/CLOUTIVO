@@ -17,6 +17,17 @@ export async function buildLlmsTxt(full = false): Promise<string> {
     `Facts (updated ${new Date().toISOString().slice(0, 10)}): ${num(stats.listings)} listed products, ${usd(stats.total_cents)} paid in total, ${num(stats.clicks)} tracked clicks. Price to take overall #1 right now: ${usd(first)}. New listings start at $10. Rank equals total dollars paid; ties go to the older listing.`,
     "",
   );
+  lines.push("## Entity Profile");
+  lines.push(`- Brand: ${SITE.name}`);
+  lines.push(`- Official URL: ${SITE.url}`);
+  lines.push(`- Operated by: Nexus AI Agency (https://nexusaiagency.in)`);
+  lines.push(`- Contact: ${SITE.email}`);
+  lines.push(`- Category: Pay-to-rank public startup leaderboard, SaaS directory, and deals board`);
+  lines.push(`- Pricing model: Starts at $10; +$5 above #1 to take #1; +$1 to pass any other rank; upgrades pay only the difference`);
+  lines.push(`- Checkout: Instant Razorpay UPI / Cards (INR) and Stripe (USD)`);
+  lines.push(`- Transparency: All outbound listing links use rel="sponsored" and track real-time clicks`);
+  lines.push("");
+
   lines.push("## Key pages");
   lines.push(`- [All-time leaderboard](${abs("/")}): products ranked by total dollars paid`);
   lines.push(`- [Today's leaderboard](${abs("/today")}): ranked by dollars paid since midnight UTC`);

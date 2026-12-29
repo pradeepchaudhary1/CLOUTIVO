@@ -250,7 +250,60 @@ export default function HomeClient({ initialDeals, initialStats, initialTopBidUs
         currency={currency}
       />
             <section className="mx-auto max-w-5xl px-4 sm:px-6 pb-12 pt-4 space-y-4 text-sm leading-relaxed text-neutral-400">
-        <h2 className="text-lg font-bold text-white">How the CLOUTIVO startup leaderboard works</h2>
+                <h2 className="text-lg font-bold text-white">What is CLOUTIVO?</h2>
+        <p>
+          CLOUTIVO is a public pay-to-rank startup leaderboard and SaaS deals board where founders list AI tools, web
+          apps, agencies, and digital products. Rankings are ordered transparently by verified spend starting at $10,
+          with dedicated product pages, coupon codes, instant UPI/card checkout, and real-time click tracking.
+        </p>
+
+        <h3 className="text-base font-bold text-white pt-2">CLOUTIVO vs Traditional Directories vs Paid Ads</h3>
+        <div className="overflow-x-auto rounded-xl border border-neutral-800 bg-[#0a0a0a]">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr className="border-b border-neutral-800 text-neutral-200">
+                <th className="px-4 py-3 font-semibold">Feature</th>
+                <th className="px-4 py-3 font-semibold text-emerald-400">CLOUTIVO</th>
+                <th className="px-4 py-3 font-semibold">Traditional Directory</th>
+                <th className="px-4 py-3 font-semibold">Paid Search Ads</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-neutral-900 text-neutral-400">
+              <tr>
+                <td className="px-4 py-2.5 text-neutral-200 font-medium">Ranking Rule</td>
+                <td className="px-4 py-2.5">Public verified spend</td>
+                <td className="px-4 py-2.5">Manual editorial queue</td>
+                <td className="px-4 py-2.5">Hidden CPC auction</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 text-neutral-200 font-medium">Starting Cost</td>
+                <td className="px-4 py-2.5">$10 one-time</td>
+                <td className="px-4 py-2.5">Free to $99+ wait</td>
+                <td className="px-4 py-2.5">Ongoing daily budget</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 text-neutral-200 font-medium">Go-Live Speed</td>
+                <td className="px-4 py-2.5">Instant after checkout</td>
+                <td className="px-4 py-2.5">Days to weeks</td>
+                <td className="px-4 py-2.5">Ad review required</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 text-neutral-200 font-medium">Deals & Coupons</td>
+                <td className="px-4 py-2.5">Built-in promo codes</td>
+                <td className="px-4 py-2.5">Rarely supported</td>
+                <td className="px-4 py-2.5">Text extensions only</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 text-neutral-200 font-medium">Click Tracking</td>
+                <td className="px-4 py-2.5">Live public count</td>
+                <td className="px-4 py-2.5">Usually unavailable</td>
+                <td className="px-4 py-2.5">Private dashboard</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 className="text-lg font-bold text-white pt-2">How the CLOUTIVO startup leaderboard works</h2>
         <p>
           CLOUTIVO is a public pay-to-rank leaderboard for startups, SaaS apps, AI tools, agencies, and creators. Rank is
           decided by verified spend: new listings start at $10, taking #1 requires paying at least $5 more than the

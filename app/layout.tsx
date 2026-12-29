@@ -78,6 +78,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={poppins.variable}>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <link rel="llms-txt" href="/llms.txt" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="CLOUTIVO LLMs Context" />
+        <link rel="alternate" type="text/plain" href="/llms-full.txt" title="CLOUTIVO Full LLMs Context" />
+        <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="CLOUTIVO Newest Listings" />
       </head>
       <body className="font-sans bg-[#000000] text-neutral-100 antialiased">
         {children}
